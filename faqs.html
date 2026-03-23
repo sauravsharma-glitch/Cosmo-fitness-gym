@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23e30613'>❓</text></svg>">
+    <title>FAQs | Iron Valley Gym - Frequently Asked Questions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0b0f17;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Container styles */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 15, 28, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #e30613;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(145deg, #e30613, #ff5e3a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            background: none;
+            -webkit-text-fill-color: #e30613;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #e30613;
+            border-bottom-color: #e30613;
+        }
+
+        .nav-links .wa-nav {
+            background: #25D366;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            border-bottom: none;
+        }
+
+        .nav-links .wa-nav:hover {
+            background: #128C7E;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .faqs-hero {
+            background: linear-gradient(135deg, #0b0f17 0%, #1a1f30 100%);
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faqs-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .faqs-hero h1 span {
+            color: #e30613;
+        }
+
+        .faqs-hero p {
+            font-size: 1.2rem;
+            color: #b0b8c5;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Search Bar */
+        .search-section {
+            margin-top: -30px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 25px;
+            background: #13161e;
+            border: 2px solid #2b3243;
+            border-radius: 60px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+            padding-right: 60px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #e30613;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #e30613;
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #b00410;
+        }
+
+        /* Categories Tabs */
+        .categories-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+
+        .category-tab {
+            background: #13161e;
+            border: 1px solid #2b3243;
+            padding: 10px 25px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+            color: #b0b8c5;
+        }
+
+        .category-tab:hover {
+            border-color: #e30613;
+            color: #e30613;
+        }
+
+        .category-tab.active {
+            background: #e30613;
+            border-color: #e30613;
+            color: white;
+        }
+
+        /* FAQ Accordion */
+        .faq-section {
+            margin-bottom: 80px;
+        }
+
+        .faq-category {
+            margin-bottom: 50px;
+            display: none;
+        }
+
+        .faq-category.active-category {
+            display: block;
+        }
+
+        .category-header {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e30613;
+            display: inline-block;
+        }
+
+        .accordion-item {
+            background: #13161e;
+            border: 1px solid #2b3243;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .accordion-item:hover {
+            border-color: #e30613;
+        }
+
+        .accordion-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+
+        .accordion-header:hover {
+            color: #e30613;
+        }
+
+        .accordion-header i {
+            transition: transform 0.3s;
+            color: #e30613;
+        }
+
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 25px;
+            color: #b0b8c5;
+            line-height: 1.7;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+            padding: 0 25px 25px 25px;
+        }
+
+        .accordion-content p {
+            margin-bottom: 15px;
+        }
+
+        .accordion-content ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .accordion-content li {
+            margin: 8px 0;
+        }
+
+        .accordion-content a {
+            color: #e30613;
+            text-decoration: none;
+        }
+
+        .accordion-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* Still Have Questions */
+        .still-questions {
+            background: linear-gradient(135deg, #13161e, #0f1320);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            margin: 60px 0;
+            border: 1px solid #2b3243;
+        }
+
+        .still-questions h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .still-questions p {
+            color: #b0b8c5;
+            margin-bottom: 30px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #e30613;
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #b00410;
+            transform: translateY(-2px);
+        }
+
+        .contact-btn-wa {
+            background: #25D366;
+        }
+
+        .contact-btn-wa:hover {
+            background: #128C7E;
+        }
+
+        .contact-btn-email {
+            background: transparent;
+            border: 2px solid #e30613;
+        }
+
+        .contact-btn-email:hover {
+            background: #e30613;
+        }
+
+         /* footer */
+        footer {
+            background: #070b14;
+            padding: 70px 0 20px;
+            border-top: 1px solid #202636;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #e30613;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #a0a8b9;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: #e30613;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #a0a8b9;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #e30613;
+        }
+
+        .legal-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0 15px;
+            border-top: 1px solid #202636;
+            margin-top: 20px;
+            color: #80889e;
+            font-size: 0.9rem;
+        }
+
+        .legal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .legal-links a {
+            color: #a0a8b9;
+            text-decoration: none;
+        }
+
+        .legal-links a:hover {
+            color: #e30613;
+        }
+
+        .cookie-badge {
+            background: #1e2537;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .faqs-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .accordion-header {
+                font-size: 1rem;
+                padding: 15px 20px;
+            }
+            
+            .accordion-content {
+                font-size: 0.9rem;
+            }
+            
+            .still-questions {
+                padding: 30px 20px;
+            }
+            
+            .nav-wrapper {
+                flex-direction: column;
+            }
+            
+            .category-tab {
+                padding: 8px 18px;
+                font-size: 0.85rem;
+            }
+        }
+
+        
+        /* whatsapp float */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            z-index: 99;
+            transition: 0.3s;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-wrapper">
+            <div class="logo"><i class="fas fa-dumbbell"></i> IRON VALLEY</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="pricing-details.html">Pricing</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="index.html#schedule">Schedule</a>
+                <a href="faqs.html" class="active">FAQs</a>
+               <a href="contact.html">Contact</a>
+                <a href="https://wa.me/919027038209?text=Hi%20Iron%20Valley%2C%20I%20have%20a%20question" class="wa-nav" target="_blank"><i class="fab fa-whatsapp"></i> DM on WhatsApp</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="faqs-hero">
+        <div class="container">
+            <h1>Frequently Asked <span>Questions</span></h1>
+            <p>Find answers to common questions about memberships, facilities, training, and more</p>
+        </div>
+    </section>
+
+    <div class="main-content">
+        <div class="container">
+            <!-- Search Bar -->
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search your question...">
+                    <button class="search-btn" onclick="searchFAQs()"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="categories-tabs" id="categoriesTabs">
+                <div class="category-tab active" data-category="all">All Questions</div>
+                <div class="category-tab" data-category="membership">Membership</div>
+                <div class="category-tab" data-category="facility">Facility & Amenities</div>
+                <div class="category-tab" data-category="training">Training & Classes</div>
+                <div class="category-tab" data-category="billing">Billing & Policies</div>
+                <div class="category-tab" data-category="safety">Safety & Health</div>
+            </div>
+
+            <!-- FAQ Sections -->
+            <div class="faq-section" id="faqSection">
+                <!-- Membership FAQs -->
+                <div class="faq-category" data-category="membership">
+                    <h2 class="category-header">Membership Questions</h2>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            How do I become a member?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Joining Iron Valley Gym is easy! You can:</p>
+                            <ul>
+                                <li>Visit us in person for a free tour and sign up at the front desk</li>
+                                <li>Fill out the contact form on our website and we'll reach out within 24 hours</li>
+                                <li>Message us on WhatsApp for instant assistance</li>
+                            </ul>
+                            <p>All new members receive a free fitness assessment and orientation session with one of our expert trainers.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            What are your membership plans?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>We offer three flexible membership plans:</p>
+                            <ul>
+                                <li><strong>Essential (₹2,499/month)</strong> - Gym access 6am-10pm, locker access, 1 free PT session</li>
+                                <li><strong>Pro (₹4,999/month)</strong> - 24/7 access, unlimited group classes, 4 PT sessions/month, diet plan</li>
+                                <li><strong>Elite (₹7,999/month)</strong> - Unlimited PT, full recovery zone access, nutrition tracking, guest passes</li>
+                            </ul>
+                            <p>All plans include free WiFi, filtered water, and premium shower facilities. <a href="pricing-details.html">View complete pricing details →</a></p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Is there a joining fee?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>We offer a special promotion for new members! Currently, the joining fee is waived for all annual memberships. For monthly memberships, there's a one-time registration fee of ₹999 which includes your keycard access and welcome kit.</p>
+                            <p><strong>Limited time offer:</strong> First month free on annual memberships! Contact us for details.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Can I freeze or cancel my membership?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Yes, we understand that circumstances change:</p>
+                            <ul>
+                                <li><strong>Freeze:</strong> You can freeze your membership for up to 3 months per year (medical or travel reasons) at no cost</li>
+                                <li><strong>Cancellation:</strong> 30-day notice required. No cancellation fees for memberships after 3 months</li>
+                            </ul>
+                            <p>All membership changes must be requested in writing or via email at least 15 days before the next billing cycle.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Facility & Amenities FAQs -->
+                <div class="faq-category" data-category="facility">
+                    <h2 class="category-header">Facility & Amenities</h2>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            What are your operating hours?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Regular Hours:</strong> Monday-Friday: 5:00 AM - 11:00 PM | Saturday-Sunday: 7:00 AM - 9:00 PM</p>
+                            <p><strong>24/7 Access:</strong> Pro and Elite members get 24/7 keycard access to the gym. The main facility is accessible anytime with your membership card.</p>
+                            <p>Staffed hours may vary, but the gym floor is always open for members with 24/7 access.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Do you have parking facilities?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Yes! We have a dedicated parking lot with over 100 parking spaces. Parking is completely free for all members and guests during their visit. The parking area is well-lit and under 24/7 surveillance for your safety.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Do you have locker rooms and showers?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Absolutely! Our premium locker rooms feature:</p>
+                            <ul>
+                                <li>Spacious lockers with built-in locks (or bring your own)</li>
+                                <li>Rain showers with premium toiletries provided</li>
+                                <li>Hair dryers, straighteners, and styling products</li>
+                                <li>Towel service available for Pro and Elite members</li>
+                            </ul>
+                            <p>Day lockers are free for all members. Long-term locker rental is available for an additional fee.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Is there a nutrition bar or café?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Yes! Our in-house nutrition bar, "The Forge Cafe," serves:</p>
+                            <ul>
+                                <li>Protein shakes and smoothies</li>
+                                <li>Pre-workout supplements and energy drinks</li>
+                                <li>Healthy meals and snacks</li>
+                                <li>Fresh juices and hydration drinks</li>
+                            </ul>
+                            <p>Members receive a 10% discount on all food and beverages. You can also schedule nutrition consultations with our experts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Training & Classes FAQs -->
+                <div class="faq-category" data-category="training">
+                    <h2 class="category-header">Training & Classes</h2>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Do I need to book classes in advance?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Yes, we recommend booking classes in advance through our mobile app or website. Classes fill up quickly, especially popular ones like HIIT and Yoga.</p>
+                            <ul>
+                                <li>Book up to 7 days in advance</li>
+                                <li>Cancel at least 2 hours before class to avoid penalties</li>
+                                <li>Pro and Elite members get priority booking</li>
+                            </ul>
+                            <p>Walk-ins are welcome if space is available, but booking ensures your spot!</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            What types of classes do you offer?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>We offer over 50 classes per week across various disciplines:</p>
+                            <ul>
+                                <li><strong>Strength & Conditioning:</strong> Powerlifting, Functional Training, Strength Circuits</li>
+                                <li><strong>Cardio:</strong> HIIT, Spinning, Bootcamp, Cardio Kickboxing</li>
+                                <li><strong>Mind & Body:</strong> Yoga (Hatha, Vinyasa), Pilates, Meditation</li>
+                                <li><strong>Specialty:</strong> CrossFit, Boxing, TRX, Kettlebell Training</li>
+                            </ul>
+                            <p>View our <a href="index.html#schedule">full class schedule here</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            How do I book a personal training session?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Booking a personal training session is easy:</p>
+                            <ul>
+                                <li><strong>In-person:</strong> Speak with any of our trainers at the front desk</li>
+                                <li><strong>Mobile App:</strong> Browse trainer profiles and book directly</li>
+                                <li><strong>WhatsApp:</strong> Message us and we'll match you with the right trainer</li>
+                            </ul>
+                            <p>First-time members get one complimentary PT session to help you get started. <a href="trainers.html">Meet our trainers →</a></p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Are trainers certified?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Absolutely! All our trainers hold internationally recognized certifications:</p>
+                            <ul>
+                                <li>NASM (National Academy of Sports Medicine)</li>
+                                <li>CrossFit Level 4 Certification</li>
+                                <li>Yoga Alliance RYT 500</li>
+                                <li>Precision Nutrition Level 2</li>
+                                <li>CPR and First Aid Certified</li>
+                            </ul>
+                            <p>Our trainers have a minimum of 5 years of experience and undergo continuous education to stay current with fitness trends.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing & Policies FAQs -->
+                <div class="faq-category" data-category="billing">
+                    <h2 class="category-header">Billing & Policies</h2>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            How does billing work?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>We offer flexible billing options:</p>
+                            <ul>
+                                <li><strong>Monthly:</strong> Auto-debit on the same date each month</li>
+                                <li><strong>Quarterly:</strong> Pay every 3 months at a discounted rate</li>
+                                <li><strong>Annual:</strong> Best value - pay once for the year and save 20%</li>
+                            </ul>
+                            <p>We accept all major credit/debit cards, UPI, and bank transfers. Billing cycles start on the day you sign up.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            What is your refund policy?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>We stand behind our services:</p>
+                            <ul>
+                                <li><strong>14-Day Satisfaction Guarantee:</strong> If you're not satisfied within the first 14 days, get a full refund (minus usage fees)</li>
+                                <li><strong>Pro-rated refunds:</strong> Available for annual memberships canceled within the first 3 months</li>
+                                <li><strong>No refunds:</strong> For monthly memberships after the first month</li>
+                            </ul>
+                            <p>All refund requests must be submitted in writing and will be processed within 7-10 business days.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Can I bring a guest?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Yes! Guest policies:</p>
+                            <ul>
+                                <li><strong>Essential members:</strong> ₹500 per guest visit</li>
+                                <li><strong>Pro members:</strong> 1 free guest pass per month, ₹300 thereafter</li>
+                                <li><strong>Elite members:</strong> 2 free guest passes per month, ₹200 thereafter</li>
+                            </ul>
+                            <p>Guests must be accompanied by a member and sign a waiver. Maximum 2 guests per visit.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety & Health FAQs -->
+                <div class="faq-category" data-category="safety">
+                    <h2 class="category-header">Safety & Health</h2>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            What safety measures do you have?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Your safety is our priority. We have implemented:</p>
+                            <ul>
+                                <li>24/7 CCTV surveillance throughout the facility</li>
+                                <li>Emergency call buttons in all training zones</li>
+                                <li>On-site AED and first-aid kits</li>
+                                <li>Staff trained in CPR and emergency response</li>
+                                <li>Regular equipment maintenance and safety checks</li>
+                                <li>Well-lit parking and entry areas</li>
+                            </ul>
+                            <p>We also conduct monthly safety drills and have emergency protocols in place.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Is there age restrictions?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Age requirements:</p>
+                            <ul>
+                                <li><strong>Minimum age:</strong> 15 years (with parental consent)</li>
+                                <li><strong>14 and under:</strong> May use the facility with adult supervision at all times</li>
+                                <li><strong>Senior members:</strong> We welcome seniors! Ask about our specialized senior fitness programs</li>
+                            </ul>
+                            <p>All minors must have a parent or guardian sign the waiver during registration.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            What if I have a medical condition?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>We prioritize your health and safety:</p>
+                            <ul>
+                                <li>Please disclose any medical conditions during registration</li>
+                                <li>Our trainers can work with your doctor to create safe programs</li>
+                                <li>We offer specialized training for rehabilitation and chronic conditions</li>
+                                <li>Consultation with a trainer is recommended before starting any program</li>
+                            </ul>
+                            <p>For your safety, some activities may require doctor's clearance. We're happy to accommodate modifications as needed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Still Have Questions -->
+            <div class="still-questions">
+                <h2>Still Have Questions?</h2>
+                <p>Didn't find what you're looking for? Our team is here to help!</p>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/919027038209?text=Hi%2C%20I%20have%20a%20question%20about%20Iron%20Valley%20Gym" class="contact-btn contact-btn-wa" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                    <a href="index.html#contact" class="contact-btn">
+                        <i class="fas fa-envelope"></i> Contact Form
+                    </a>
+                    <a href="tel:+919027038209" class="contact-btn contact-btn-email">
+                        <i class="fas fa-phone"></i> Call Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- FOOTER -->
+     <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-dumbbell"></i> IRON VALLEY</h4>
+                <p>Premium fitness club since 2018. 2000+ transformed members.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/919027038209" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing-details.html">Pricing</a></li>
+                    <li><a href="trainers.html">Trainers</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="faqs.html">Help Center</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li><a href="trainers.html">Meet Trainers</a></li>
+                    <li><a href="pricing-details.html">Membership Plans</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html" >Terms of Use</a></li>
+                    <li><a href="Cookie-policy.html">Cookie Policy</a></li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="legal-row">
+    <div class="legal-links">
+        <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="terms-of-use.html"><i class="fas fa-file-contract"></i> Terms</a>
+        <a href="cookie-policy.html"><i class="fas fa-cookie"></i> Cookies</a>
+    </div>
+    <div class="cookie-badge">
+        <i class="fas fa-cookie-bite"></i> This site uses essential cookies.
+    </div>
+    <div>© 2025 Iron Valley. All rights reserved.</div>
+</div>
+    </div>
+</footer>
+
+
+  <!-- WhatsApp float button -->
+    <a href="https://wa.me/919027038209?text=Hi%2C%20I'm%20on%20Iron%20Valley%20website%20and%20have%20a%20question" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Category tabs functionality
+        const tabs = document.querySelectorAll('.category-tab');
+        const categories = document.querySelectorAll('.faq-category');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const category = tab.dataset.category;
+                
+                // Hide all categories
+                categories.forEach(cat => {
+                    cat.classList.remove('active-category');
+                });
+                
+                // Show selected category or all
+                if (category === 'all') {
+                    categories.forEach(cat => {
+                        cat.classList.add('active-category');
+                    });
+                } else {
+                    const selectedCategory = document.querySelector(`.faq-category[data-category="${category}"]`);
+                    if (selectedCategory) {
+                        selectedCategory.classList.add('active-category');
+                    }
+                }
+            });
+        });
+
+        // Search functionality
+        function searchFAQs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                // Reset to show all with no highlighting
+                document.querySelectorAll('.accordion-item').forEach(item => {
+                    item.style.display = 'block';
+                });
+                return;
+            }
+            
+            // Show all categories first
+            categories.forEach(cat => {
+                cat.classList.add('active-category');
+            });
+            
+            // Search through accordion items
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                const headerText = item.querySelector('.accordion-header').innerText.toLowerCase();
+                const contentText = item.querySelector('.accordion-content').innerText.toLowerCase();
+                
+                if (headerText.includes(searchTerm) || contentText.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    // Auto-expand matching items
+                    item.classList.add('active');
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Update active tab
+            tabs.forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-category="all"]').classList.add('active');
+        }
+        
+        // Enter key search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchFAQs();
+            }
+        });
+        
+        // Clear search when clicking on category tabs
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.getElementById('searchInput').value = '';
+                document.querySelectorAll('.accordion-item').forEach(item => {
+                    item.style.display = 'block';
+                });
+            });
+        });
+        
+        // Set active page in navbar
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.getAttribute('href') === 'faqs.html') {
+                link.style.color = '#e30613';
+                link.style.borderBottomColor = '#e30613';
+            }
+        });
+    </script>
+</body>
+</html>

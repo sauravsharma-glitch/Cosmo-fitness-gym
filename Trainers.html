@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23e30613'>🏋️</text></svg>">
+    <title>Expert Trainers | Iron Valley Gym</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0b0f17;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Container styles */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 15, 28, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #e30613;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(145deg, #e30613, #ff5e3a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            background: none;
+            -webkit-text-fill-color: #e30613;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #e30613;
+            border-bottom-color: #e30613;
+        }
+
+        .nav-links .wa-nav {
+            background: #25D366;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            border-bottom: none;
+        }
+
+        .nav-links .wa-nav:hover {
+            background: #128C7E;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .trainers-hero {
+            background: linear-gradient(135deg, #0b0f17 0%, #1a1f30 100%);
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trainers-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .trainers-hero h1 span {
+            color: #e30613;
+        }
+
+        .trainers-hero p {
+            font-size: 1.2rem;
+            color: #b0b8c5;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 0 80px;
+        }
+
+        /* Trainer Cards Grid */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .trainer-card {
+            background: #13161e;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #2b3243;
+            transition: all 0.3s ease;
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-10px);
+            border-color: #e30613;
+            box-shadow: 0 20px 40px rgba(227, 6, 19, 0.1);
+        }
+
+        .trainer-image {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+        }
+
+        .trainer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .trainer-card:hover .trainer-image img {
+            transform: scale(1.05);
+        }
+
+        .trainer-social-overlay {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            transition: bottom 0.3s ease;
+        }
+
+        .trainer-card:hover .trainer-social-overlay {
+            bottom: 0;
+        }
+
+        .trainer-social-overlay a {
+            width: 40px;
+            height: 40px;
+            background: #e30613;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .trainer-social-overlay a:hover {
+            background: #fff;
+            color: #e30613;
+            transform: scale(1.1);
+        }
+
+        .trainer-info {
+            padding: 25px;
+        }
+
+        .trainer-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .trainer-specialty {
+            color: #e30613;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(227, 6, 19, 0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .trainer-bio {
+            color: #b0b8c5;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .trainer-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #2b3243;
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #e30613;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #8a8f9e;
+        }
+
+        .trainer-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .skill-tag {
+            background: #1e2537;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #ecedee;
+        }
+
+        .btn-book {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #e30613;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-book:hover {
+            background: #e30613;
+            transform: translateY(-2px);
+        }
+
+        /* Certifications Section */
+        .certifications {
+            background: #13161e;
+            border-radius: 30px;
+            padding: 50px;
+            margin-top: 60px;
+        }
+
+        .certifications h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #e30613;
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .cert-item {
+            text-align: center;
+            padding: 20px;
+            background: #1a1f2c;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .cert-item:hover {
+            transform: translateY(-5px);
+            background: #1e2538;
+        }
+
+        .cert-item i {
+            font-size: 3rem;
+            color: #e30613;
+            margin-bottom: 15px;
+        }
+
+        .cert-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .cert-item p {
+            color: #8a8f9e;
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #e30613, #b00410);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: white;
+            color: #e30613;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn-wa {
+            background: #25D366;
+            color: white;
+        }
+
+        .cta-btn-wa:hover {
+            background: #128C7E;
+        }
+
+ /* footer */
+        footer {
+            background: #070b14;
+            padding: 70px 0 20px;
+            border-top: 1px solid #202636;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #e30613;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #a0a8b9;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: #e30613;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #a0a8b9;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #e30613;
+        }
+
+        .legal-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0 15px;
+            border-top: 1px solid #202636;
+            margin-top: 20px;
+            color: #80889e;
+            font-size: 0.9rem;
+        }
+
+        .legal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .legal-links a {
+            color: #a0a8b9;
+            text-decoration: none;
+        }
+
+        .legal-links a:hover {
+            color: #e30613;
+        }
+
+        .cookie-badge {
+            background: #1e2537;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .trainers-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .trainers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .certifications {
+                padding: 30px 20px;
+            }
+            
+            .cta-section {
+                padding: 30px 20px;
+            }
+            
+            .nav-wrapper {
+                flex-direction: column;
+            }
+        }
+
+        
+        /* whatsapp float */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            z-index: 99;
+            transition: 0.3s;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+
+   <nav>
+        <div class="container nav-wrapper">
+            <div class="logo"><i class="fas fa-dumbbell"></i> IRON VALLEY</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="pricing-details.html">Pricing</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="index.html#schedule">Schedule</a>
+                <a href="faqs.html" class="active">FAQs</a>
+               <a href="contact.html">Contact</a>
+                <a href="https://wa.me/919027038209?text=Hi%20Iron%20Valley%2C%20I%20have%20a%20question" class="wa-nav" target="_blank"><i class="fab fa-whatsapp"></i> DM on WhatsApp</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="trainers-hero">
+        <div class="container">
+            <h1>Meet Our <span>Elite Trainers</span></h1>
+            <p>World-class coaches dedicated to helping you achieve your fitness goals with personalized training programs and expert guidance</p>
+        </div>
+    </section>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="trainers-grid">
+                <!-- Trainer 1 - Alex Cross -->
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600&auto=format" alt="Alex Cross">
+                        <div class="trainer-social-overlay">
+                            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919027038209?text=Hi%20Alex%2C%20I'm%20interested%20in%20strength%20training" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Alex Cross</h3>
+                        <span class="trainer-specialty">🏆 Strength & Conditioning Specialist</span>
+                        <p class="trainer-bio">Former national powerlifting champion with over 12 years of coaching experience. Specializes in strength programming, competition prep, and athletic performance.</p>
+                        <div class="trainer-stats">
+                            <div class="stat"><div class="stat-number">12+</div><div class="stat-label">Years Exp</div></div>
+                            <div class="stat"><div class="stat-number">500+</div><div class="stat-label">Clients</div></div>
+                            <div class="stat"><div class="stat-number">250kg</div><div class="stat-label">Deadlift PR</div></div>
+                        </div>
+                        <div class="trainer-skills">
+                            <span class="skill-tag">Powerlifting</span>
+                            <span class="skill-tag">Strength Training</span>
+                            <span class="skill-tag">Competition Prep</span>
+                        </div>
+                        <a href="https://wa.me/919027038209?text=Hi%20Alex%2C%20I'm%20interested%20in%20strength%20training%20with%20you" class="btn-book" target="_blank">Book a Session →</a>
+                    </div>
+                </div>
+
+                <!-- Trainer 2 - Maya Kapoor -->
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&auto=format" alt="Maya Kapoor">
+                        <div class="trainer-social-overlay">
+                            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919027038209?text=Hi%20Maya%2C%20I'm%20interested%20in%20yoga%20classes" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Maya Kapoor</h3>
+                        <span class="trainer-specialty">🧘 Yoga & Mobility Expert</span>
+                        <p class="trainer-bio">Certified Yoga Instructor and Mobility Specialist. Helps clients improve flexibility, reduce injury risk, and achieve mind-body balance through personalized programs.</p>
+                        <div class="trainer-stats">
+                            <div class="stat"><div class="stat-number">10+</div><div class="stat-label">Years Exp</div></div>
+                            <div class="stat"><div class="stat-number">800+</div><div class="stat-label">Classes</div></div>
+                            <div class="stat"><div class="stat-number">200+</div><div class="stat-label">Students</div></div>
+                        </div>
+                        <div class="trainer-skills">
+                            <span class="skill-tag">Hatha Yoga</span>
+                            <span class="skill-tag">Vinyasa Flow</span>
+                            <span class="skill-tag">Mobility</span>
+                        </div>
+                        <a href="https://wa.me/919027038209?text=Hi%20Maya%2C%20I'm%20interested%20in%20yoga%20sessions%20with%20you" class="btn-book" target="_blank">Book a Session →</a>
+                    </div>
+                </div>
+
+                <!-- Trainer 3 - Rohan Seth -->
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&auto=format" alt="Rohan Seth">
+                        <div class="trainer-social-overlay">
+                            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919027038209?text=Hi%20Rohan%2C%20I'm%20interested%20in%20HIIT%20training" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Rohan Seth</h3>
+                        <span class="trainer-specialty">⚡ CrossFit & HIIT Specialist</span>
+                        <p class="trainer-bio">CrossFit Level 4 Coach and endurance athlete. Specializes in high-intensity training, functional fitness, and metabolic conditioning for maximum results.</p>
+                        <div class="trainer-stats">
+                            <div class="stat"><div class="stat-number">8+</div><div class="stat-label">Years Exp</div></div>
+                            <div class="stat"><div class="stat-number">300+</div><div class="stat-label">Clients</div></div>
+                            <div class="stat"><div class="stat-number">1000+</div><div class="stat-label">Classes</div></div>
+                        </div>
+                        <div class="trainer-skills">
+                            <span class="skill-tag">CrossFit</span>
+                            <span class="skill-tag">HIIT</span>
+                            <span class="skill-tag">Functional Training</span>
+                        </div>
+                        <a href="https://wa.me/919027038209?text=Hi%20Rohan%2C%20I'm%20interested%20in%20CrossFit%20sessions%20with%20you" class="btn-book" target="_blank">Book a Session →</a>
+                    </div>
+                </div>
+
+                <!-- Trainer 4 - Priya Mehta -->
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&auto=format" alt="Priya Mehta">
+                        <div class="trainer-social-overlay">
+                            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919027038209?text=Hi%20Priya%2C%20I'm%20interested%20in%20nutrition%20consultation" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Priya Mehta</h3>
+                        <span class="trainer-specialty">🥗 Nutrition & Wellness Coach</span>
+                        <p class="trainer-bio">Certified Nutrition Specialist and Wellness Coach. Creates sustainable meal plans, helps with body composition goals, and promotes holistic health.</p>
+                        <div class="trainer-stats">
+                            <div class="stat"><div class="stat-number">9+</div><div class="stat-label">Years Exp</div></div>
+                            <div class="stat"><div class="stat-number">600+</div><div class="stat-label">Clients</div></div>
+                            <div class="stat"><div class="stat-number">50+</div><div class="stat-label">Recipes</div></div>
+                        </div>
+                        <div class="trainer-skills">
+                            <span class="skill-tag">Nutrition</span>
+                            <span class="skill-tag">Weight Management</span>
+                            <span class="skill-tag">Wellness</span>
+                        </div>
+                        <a href="https://wa.me/919027038209?text=Hi%20Priya%2C%20I'm%20interested%20in%20nutrition%20consultation%20with%20you" class="btn-book" target="_blank">Book a Session →</a>
+                    </div>
+                </div>
+
+                <!-- Trainer 5 - Mike Johnson -->
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&auto=format" alt="Mike Johnson">
+                        <div class="trainer-social-overlay">
+                            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919027038209?text=Hi%20Mike%2C%20I'm%20interested%20in%20bodybuilding%20training" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Mike Johnson</h3>
+                        <span class="trainer-specialty">💪 Bodybuilding Coach</span>
+                        <p class="trainer-bio">IFBB Pro bodybuilder with competition experience. Specializes in muscle hypertrophy, contest preparation, and advanced training techniques.</p>
+                        <div class="trainer-stats">
+                            <div class="stat"><div class="stat-number">15+</div><div class="stat-label">Years Exp</div></div>
+                            <div class="stat"><div class="stat-number">400+</div><div class="stat-label">Clients</div></div>
+                            <div class="stat"><div class="stat-number">5x</div><div class="stat-label">Champion</div></div>
+                        </div>
+                        <div class="trainer-skills">
+                            <span class="skill-tag">Bodybuilding</span>
+                            <span class="skill-tag">Muscle Building</span>
+                            <span class="skill-tag">Contest Prep</span>
+                        </div>
+                        <a href="https://wa.me/919027038209?text=Hi%20Mike%2C%20I'm%20interested%20in%20bodybuilding%20training%20with%20you" class="btn-book" target="_blank">Book a Session →</a>
+                    </div>
+                </div>
+
+                <!-- Trainer 6 - Sarah Chen -->
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&auto=format" alt="Sarah Chen">
+                        <div class="trainer-social-overlay">
+                            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919027038209?text=Hi%20Sarah%2C%20I'm%20interested%20in%20cardio%20training" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Sarah Chen</h3>
+                        <span class="trainer-specialty">🏃‍♀️ Cardio & Endurance Coach</span>
+                        <p class="trainer-bio">Marathon runner and endurance specialist. Helps clients improve cardiovascular health, build stamina, and achieve running goals safely.</p>
+                        <div class="trainer-stats">
+                            <div class="stat"><div class="stat-number">7+</div><div class="stat-label">Years Exp</div></div>
+                            <div class="stat"><div class="stat-number">350+</div><div class="stat-label">Clients</div></div>
+                            <div class="stat"><div class="stat-number">10+</div><div class="stat-label">Marathons</div></div>
+                        </div>
+                        <div class="trainer-skills">
+                            <span class="skill-tag">Running</span>
+                            <span class="skill-tag">Cardio</span>
+                            <span class="skill-tag">Endurance</span>
+                        </div>
+                        <a href="https://wa.me/919027038209?text=Hi%20Sarah%2C%20I'm%20interested%20in%20cardio%20training%20with%20you" class="btn-book" target="_blank">Book a Session →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications Section -->
+            <div class="certifications">
+                <h2>Professional Certifications</h2>
+                <div class="certs-grid">
+                    <div class="cert-item">
+                        <i class="fas fa-certificate"></i>
+                        <h4>NASM Certified</h4>
+                        <p>National Academy of Sports Medicine</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <h4>CrossFit Level 4</h4>
+                        <p>Advanced CrossFit Training</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <h4>CPR & AED</h4>
+                        <p>Emergency Response Certified</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Yoga Alliance</h4>
+                        <p>RYT 500 Certified</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-apple-alt"></i>
+                        <h4>Precision Nutrition</h4>
+                        <p>Level 2 Nutrition Coach</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-trophy"></i>
+                        <h4>IFBB Pro</h4>
+                        <p>International Federation Bodybuilding</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h2>Ready to Transform Your Body?</h2>
+                <p>Book a session with our expert trainers and start your fitness journey today!</p>
+                <div class="cta-buttons">
+                    <a href="index.html#contact" class="cta-btn">Book Free Consultation</a>
+                    <a href="https://wa.me/919027038209?text=Hi%2C%20I'm%20interested%20in%20booking%20a%20trainer%20session" class="cta-btn cta-btn-wa" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+
+   <!-- FOOTER -->
+     <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-dumbbell"></i> IRON VALLEY</h4>
+                <p>Premium fitness club since 2018. 2000+ transformed members.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/919027038209" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing-details.html">Pricing</a></li>
+                    <li><a href="trainers.html">Trainers</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="faqs.html">Help Center</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li><a href="trainers.html">Meet Trainers</a></li>
+                    <li><a href="pricing-details.html">Membership Plans</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html" >Terms of Use</a></li>
+                    <li><a href="Cookie-policy.html">Cookie Policy</a></li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="legal-row">
+    <div class="legal-links">
+        <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="terms-of-use.html"><i class="fas fa-file-contract"></i> Terms</a>
+        <a href="cookie-policy.html"><i class="fas fa-cookie"></i> Cookies</a>
+    </div>
+    <div class="cookie-badge">
+        <i class="fas fa-cookie-bite"></i> This site uses essential cookies.
+    </div>
+    <div>© 2025 Iron Valley. All rights reserved.</div>
+</div>
+    </div>
+</footer>
+
+
+  <!-- WhatsApp float button -->
+    <a href="https://wa.me/919027038209?text=Hi%2C%20I'm%20on%20Iron%20Valley%20website%20and%20have%20a%20question" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+
+
+    <script>
+        // Add active class to current page in navbar
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.getAttribute('href') === 'trainers.html') {
+                link.style.color = '#e30613';
+                link.style.borderBottomColor = '#e30613';
+            }
+        });
+    </script>
+</body>
+</html>

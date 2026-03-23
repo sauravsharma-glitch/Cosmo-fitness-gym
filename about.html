@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23e30613'>🏋️</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | IRON VALLEY Gym - Premium Fitness Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c10;
+            color: #ecedee;
+            line-height: 1.6;
+        }
+                .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+
+
+       /* navigation */
+nav {
+    background: rgba(10, 15, 28, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #e30613;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(145deg, #e30613, #ff5e3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.logo i {
+    background: none;
+    -webkit-text-fill-color: #e30613;
+    margin-right: 8px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 1rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+    color: #e30613;
+    border-bottom-color: #e30613;
+}
+
+.nav-links .wa-nav {
+    background: #25D366;
+    padding: 8px 20px;
+    border-radius: 40px;
+    color: white;
+    border-bottom: none;
+}
+
+.nav-links .wa-nav:hover {
+    background: #128C7E;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Pricing link now matches other nav links - no red background */
+.nav-links .pricing-nav {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 1rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+}
+
+.nav-links .pricing-nav:hover {
+    color: #e30613;
+    border-bottom-color: #e30613;
+    background: transparent;
+    transform: none;
+}
+
+        /* Hero Section */
+        .hero-about {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 5rem 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #f5b042;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #b0b3bc;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Stats */
+        .stats {
+            background: linear-gradient(135deg, #f5b042, #e09d2c);
+            padding: 4rem 0;
+            color: #0a0c10;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Features */
+        .features {
+            padding: 5rem 0;
+            background: #0f1117;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #f5b042;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #13161e;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid #262a34;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: #f5b042;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 5rem 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            background: #13161e;
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .team-member h3 {
+            margin: 1.5rem 0 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .team-member p {
+            color: #f5b042;
+            margin-bottom: 1rem;
+        }
+
+        .team-member .bio {
+            padding: 0 1.5rem 1.5rem;
+            color: #b0b3bc;
+            font-size: 0.9rem;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #f5b042, #e09d2c);
+            padding: 4rem 0;
+            text-align: center;
+            color: #0a0c10;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #0a0c10;
+            color: #f5b042;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #1a1e2a;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #040507;
+            padding: 3rem 2rem 1.5rem;
+            border-top: 1px solid #1e1f24;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-col h3 {
+            color: #f5b042;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col a {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #1e1f24;
+            color: #6c6f78;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <nav>
+        <div class="container nav-wrapper">
+            <div class="logo"><i class="fas fa-dumbbell"></i> IRON VALLEY</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="pricing-details.html">Pricing</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="index.html#schedule">Schedule</a>
+                <a href="faqs.html" class="active">FAQs</a>
+               <a href="contact.html">Contact</a>
+                <a href="https://wa.me/919027038209?text=Hi%20Iron%20Valley%2C%20I%20have%20a%20question" class="wa-nav" target="_blank"><i class="fab fa-whatsapp"></i> DM on WhatsApp</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-about">
+        <div class="hero-content">
+            <h1>Forging Champions Since 2020</h1>
+            <p>Where passion meets discipline and dreams become reality</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>IRON VALLEY Gym was born from a simple idea: create a space where fitness isn't just about looking good, but about becoming the strongest version of yourself. Founded by former professional athletes and fitness enthusiasts, we've built more than just a gym—we've created a community.</p>
+                    <p>With over 10,000 square feet of premium equipment, expert coaching, and an atmosphere that pushes you beyond your limits, IRON VALLEYhas become the premier destination for those who refuse to settle for average.</p>
+                    <p>Whether you're a competitive athlete, a fitness beginner, or somewhere in between, you'll find your home here. Our doors are open to everyone committed to the grind.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gym interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Active Members</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5+</h3>
+                    <p>Expert Trainers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Weekly Classes</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5k+</h3>
+                    <p>Sq Ft Facility</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose IronForge</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Elite Equipment</h3>
+                    <p>Premium Eleiko racks, calibrated plates, and top-tier cardio machines</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <h3>Expert Coaching</h3>
+                    <p>Certified trainers specialized in powerlifting, bodybuilding, and functional fitness</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Access</h3>
+                    <p>Train on your schedule with keycard entry for all members</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Holistic Approach</h3>
+                    <p>Nutrition guidance, recovery zones, and wellness programs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team">
+        <div class="container">
+            <h2 class="section-title">Meet Our Elite Trainers</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Trainer">
+                    <h3>Marcus Chen</h3>
+                    <p>Head Coach & Founder</p>
+                    <p class="bio">Former professional powerlifter with 15+ years experience. Specializes in strength programming and competition prep.</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Trainer">
+                    <h3>Sarah Martinez</h3>
+                    <p>Functional Fitness Specialist</p>
+                    <p class="bio">CrossFit Level 4 coach and mobility expert. Helps athletes move better and prevent injury.</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Trainer">
+                    <h3>David Okafor</h3>
+                    <p>Bodybuilding Coach</p>
+                    <p class="bio">IFBB pro with decade of contest prep experience. Nutrition and hypertrophy expert.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Your Journey?</h2>
+            <p>Join the IRON VALLEY community today and transform your life</p>
+            <a href="contact.html" class="cta-btn">Claim Your Free Trial →</a>
+        </div>
+    </section>
+
+     <!-- FOOTER -->
+     <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-dumbbell"></i> IRON VALLEY</h4>
+                <p>Premium fitness club since 2018. 2000+ transformed members.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/919027038209" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing-details.html">Pricing</a></li>
+                    <li><a href="trainers.html">Trainers</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="faqs.html">Help Center</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li><a href="trainers.html">Meet Trainers</a></li>
+                    <li><a href="pricing-details.html">Membership Plans</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html" >Terms of Use</a></li>
+                    <li><a href="Cookie-policy.html">Cookie Policy</a></li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="legal-row">
+    <div class="legal-links">
+        <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="terms-of-use.html"><i class="fas fa-file-contract"></i> Terms</a>
+        <a href="cookie-policy.html"><i class="fas fa-cookie"></i> Cookies</a>
+    </div>
+    <div class="cookie-badge">
+        <i class="fas fa-cookie-bite"></i> This site uses essential cookies.
+    </div>
+    <div>© 2025 Iron Valley. All rights reserved.</div>
+</div>
+    </div>
+</footer>
+
+</body>
+</html>

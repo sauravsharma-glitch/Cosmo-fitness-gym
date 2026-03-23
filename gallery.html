@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23e30613'>🏋️</text></svg>">
+    <title>Gallery | IRON VALLEY Gym - See Our Facility</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c10;
+            color: #ecedee;
+        }
+
+                .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+
+
+        /* navigation */
+nav {
+    background: rgba(10, 15, 28, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #e30613;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(145deg, #e30613, #ff5e3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.logo i {
+    background: none;
+    -webkit-text-fill-color: #e30613;
+    margin-right: 8px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 1rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+    color: #e30613;
+    border-bottom-color: #e30613;
+}
+
+.nav-links .wa-nav {
+    background: #25D366;
+    padding: 8px 20px;
+    border-radius: 40px;
+    color: white;
+    border-bottom: none;
+}
+
+.nav-links .wa-nav:hover {
+    background: #128C7E;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Pricing link now matches other nav links - no red background */
+.nav-links .pricing-nav {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 1rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+}
+
+.nav-links .pricing-nav:hover {
+    color: #e30613;
+    border-bottom-color: #e30613;
+    background: transparent;
+    transform: none;
+}
+
+        /* Gallery Header */
+        .gallery-header {
+            background: linear-gradient(135deg, #13161e, #0a0c10);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .gallery-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #f5b042;
+        }
+
+        .gallery-header p {
+            font-size: 1.2rem;
+            color: #b0b3bc;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Filter Buttons */
+        .filter-section {
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .filter-btn {
+            background: #13161e;
+            border: 1px solid #262a34;
+            color: #ecedee;
+            padding: 0.7rem 1.5rem;
+            margin: 0.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #f5b042;
+            color: #0a0c10;
+            border-color: #f5b042;
+        }
+
+        /* Gallery Grid */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 0 4rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: #13161e;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .overlay h3 {
+            color: #f5b042;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .overlay p {
+            font-size: 0.85rem;
+            color: #ecedee;
+        }
+
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal img {
+            width: auto;
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #f5b042;
+        }
+
+      /* footer */
+        footer {
+            background: #070b14;
+            padding: 70px 0 20px;
+            border-top: 1px solid #202636;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #e30613;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #a0a8b9;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: #e30613;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #a0a8b9;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #e30613;
+        }
+
+        .legal-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0 15px;
+            border-top: 1px solid #202636;
+            margin-top: 20px;
+            color: #80889e;
+            font-size: 0.9rem;
+        }
+
+        .legal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .legal-links a {
+            color: #a0a8b9;
+            text-decoration: none;
+        }
+
+        .legal-links a:hover {
+            color: #e30613;
+        }
+
+        .cookie-badge {
+            background: #1e2537;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-wrapper">
+            <div class="logo"><i class="fas fa-dumbbell"></i> IRON VALLEY</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="pricing-details.html">Pricing</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="index.html#schedule">Schedule</a>
+                <a href="faqs.html" class="active">FAQs</a>
+               <a href="contact.html">Contact</a>
+                <a href="https://wa.me/919027038209?text=Hi%20Iron%20Valley%2C%20I%20have%20a%20question" class="wa-nav" target="_blank"><i class="fab fa-whatsapp"></i> DM on WhatsApp</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="gallery-header">
+        <h1>Our Gallery</h1>
+        <p>Explore our state-of-the-art facility, intense training sessions, and vibrant community</p>
+    </section>
+
+    <div class="filter-section">
+        <button class="filter-btn active" data-filter="all">All Photos</button>
+        <button class="filter-btn" data-filter="facility">Facility</button>
+        <button class="filter-btn" data-filter="training">Training</button>
+        <button class="filter-btn" data-filter="community">Community</button>
+    </div>
+
+    <div class="container">
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+
+    <div id="lightbox" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img id="lightbox-img" src="" alt="Gallery Image">
+        </div>
+    </div>
+
+     <!-- FOOTER -->
+     <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-dumbbell"></i> IRON VALLEY</h4>
+                <p>Premium fitness club since 2018. 2000+ transformed members.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/919027038209" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing-details.html">Pricing</a></li>
+                    <li><a href="trainers.html">Trainers</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="faqs.html">Help Center</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li><a href="trainers.html">Meet Trainers</a></li>
+                    <li><a href="pricing-details.html">Membership Plans</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html" >Terms of Use</a></li>
+                    <li><a href="Cookie-policy.html">Cookie Policy</a></li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="legal-row">
+    <div class="legal-links">
+        <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="terms-of-use.html"><i class="fas fa-file-contract"></i> Terms</a>
+        <a href="cookie-policy.html"><i class="fas fa-cookie"></i> Cookies</a>
+    </div>
+    <div class="cookie-badge">
+        <i class="fas fa-cookie-bite"></i> This site uses essential cookies.
+    </div>
+    <div>© 2025 Iron Valley. All rights reserved.</div>
+</div>
+    </div>
+</footer>
+
+<script>
+        const galleryImages = [
+            { src: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", category: "facility", title: "Main Floor", desc: "10,000 sq ft of premium training space" },
+            { src: "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", category: "facility", title: "Strength Zone", desc: "Eleiko racks and competition plates" },
+            { src: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", category: "training", title: "Deadlift Session", desc: "Members pushing limits" },
+            { src: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", category: "training", title: "Personal Training", desc: "One-on-one expert coaching" },
+            { src: "https://images.unsplash.com/photo-1593079831268-3381b0db4a77?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", category: "community", title: "Community Workout", desc: "Group training sessions" },
+            { src: "https://images.unsplash.com/photo-1546483875-ad9014c88eba?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", category: "facility", title: "Cardio Deck", desc: "Premium cardio equipment" },
+            { src: "https://images.unsplash.com/photo-1581009137042-c552e485697a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", category: "training", title: "Functional Training", desc: "TRX, kettlebells, and more" },
+            { src: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", category: "community", title: "Member Success", desc: "Celebrating achievements" },
+            { src: "https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", category: "facility", title: "Locker Room", desc: "Premium amenities" }
+        ];
+
+        function renderGallery(filter = "all") {
+            const grid = document.getElementById("galleryGrid");
+            const filtered = filter === "all" ? galleryImages : galleryImages.filter(img => img.category === filter);
+            
+            grid.innerHTML = filtered.map(img => `
+                <div class="gallery-item" data-category="${img.category}">
+                    <img src="${img.src}" alt="${img.title}" loading="lazy">
+                    <div class="overlay">
+                        <h3>${img.title}</h3>
+                        <p>${img.desc}</p>
+                    </div>
+                </div>
+            `).join("");
+
+            // Add click event for lightbox
+            document.querySelectorAll(".gallery-item").forEach(item => {
+                item.addEventListener("click", function() {
+                    const imgSrc = this.querySelector("img").src;
+                    document.getElementById("lightbox-img").src = imgSrc;
+                    document.getElementById("lightbox").style.display = "flex";
+                });
+            });
+        }
+
+        // Filter functionality
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+                renderGallery(this.dataset.filter);
+            });
+        });
+
+        // Lightbox close
+        const modal = document.getElementById("lightbox");
+        const closeBtn = document.querySelector(".close-modal");
+        
+        closeBtn.onclick = () => modal.style.display = "none";
+        modal.onclick = (e) => {
+            if (e.target === modal) modal.style.display = "none";
+        };
+
+        // Initial render
+        renderGallery();
+    </script>
+</body>
+</html>

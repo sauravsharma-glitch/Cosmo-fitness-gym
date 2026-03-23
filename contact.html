@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23e30613'>🏋️</text></svg>">
+    <title>Contact Us |IRON VALLEY  Gym - Get in Touch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c10;
+            color: #ecedee;
+        }
+
+                .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+    
+       /* navigation */
+nav {
+    background: rgba(10, 15, 28, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #e30613;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(145deg, #e30613, #ff5e3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.logo i {
+    background: none;
+    -webkit-text-fill-color: #e30613;
+    margin-right: 8px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 1rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+    color: #e30613;
+    border-bottom-color: #e30613;
+}
+
+.nav-links .wa-nav {
+    background: #25D366;
+    padding: 8px 20px;
+    border-radius: 40px;
+    color: white;
+    border-bottom: none;
+}
+
+.nav-links .wa-nav:hover {
+    background: #128C7E;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Pricing link now matches other nav links - no red background */
+.nav-links .pricing-nav {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 1rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+}
+
+.nav-links .pricing-nav:hover {
+    color: #e30613;
+    border-bottom-color: #e30613;
+    background: transparent;
+    transform: none;
+}
+   
+/* Contact Hero */
+        .contact-hero {
+            background: linear-gradient(135deg, #13161e, #0a0c10);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #f5b042;
+        }
+
+        .contact-hero p {
+            font-size: 1.2rem;
+            color: #b0b3bc;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .contact-section {
+            padding: 4rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+        }
+
+        /* Contact Info Cards */
+        .info-card {
+            background: #13161e;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #262a34;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card i {
+            font-size: 2rem;
+            color: #f5b042;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            color: #b0b3bc;
+            line-height: 1.6;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* Map */
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+
+        /* Contact Form */
+        .form-container {
+            background: #13161e;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #262a34;
+        }
+
+        .form-container h2 {
+            color: #f5b042;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #1a1d26;
+            border: 1px solid #262a34;
+            border-radius: 12px;
+            color: #ecedee;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f5b042;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: #25D366;
+            color: #0a0c10;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* Business Hours */
+        .hours-section {
+            margin-top: 2rem;
+            background: #13161e;
+            padding: 1.5rem;
+            border-radius: 20px;
+        }
+
+        .hours-section h3 {
+            color: #f5b042;
+            margin-bottom: 1rem;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .hour-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #262a34;
+        }
+
+        /* Toast Notification */
+        .toast {
+            visibility: hidden;
+            min-width: 300px;
+            background-color: #25D366;
+            color: #0a0c10;
+            text-align: center;
+            border-radius: 50px;
+            padding: 16px;
+            position: fixed;
+            z-index: 2000;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        /* Footer */
+        footer {
+            background: #040507;
+            padding: 3rem 2rem 1.5rem;
+            border-top: 1px solid #1e1f24;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-col h3 {
+            color: #f5b042;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col a {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #1e1f24;
+            color: #6c6f78;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+          /* footer */
+        footer {
+            background: #070b14;
+            padding: 70px 0 20px;
+            border-top: 1px solid #202636;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #e30613;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #a0a8b9;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: #e30613;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #a0a8b9;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #e30613;
+        }
+
+        .legal-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0 15px;
+            border-top: 1px solid #202636;
+            margin-top: 20px;
+            color: #80889e;
+            font-size: 0.9rem;
+        }
+
+        .legal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .legal-links a {
+            color: #a0a8b9;
+            text-decoration: none;
+        }
+
+        .legal-links a:hover {
+            color: #e30613;
+        }
+
+        .cookie-badge {
+            background: #1e2537;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+       
+    <nav>
+        <div class="container nav-wrapper">
+            <div class="logo"><i class="fas fa-dumbbell"></i> IRON VALLEY</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="pricing-details.html">Pricing</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="index.html#schedule">Schedule</a>
+                <a href="faqs.html" class="active">FAQs</a>
+             <a href="contact.html">Contact</a>
+                <a href="https://wa.me/919027038209?text=Hi%20Iron%20Valley%2C%20I%20have%20a%20question" class="wa-nav" target="_blank"><i class="fab fa-whatsapp"></i> DM on WhatsApp</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="contact-hero">
+        <h1>Get In Touch</h1>
+        <p>Ready to join the IRON VALLEY  family? Reach out to us today!</p>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Visit Us</h3>
+                        <p>4550 Strength Avenue<br>Austin, TX 78701<br>United States</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3>Call Us</h3>
+                        <p>+91 9027038209 <br>+91 9027038209</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp Us</h3>
+                        <p>+91 9027038209 </p>
+                        <a href="https://wa.me/9027038209?text=Hello%21%20I%27m%20interested%20in%20IronForge%20Gym" class="whatsapp-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                    <div class="hours-section">
+                        <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                        <div class="hours-grid">
+                            <div class="hour-item"><span>Monday - Friday</span><span>5:00 AM - 11:00 PM</span></div>
+                            <div class="hour-item"><span>Saturday</span><span>7:00 AM - 9:00 PM</span></div>
+                            <div class="hour-item"><span>Sunday</span><span>7:00 AM - 8:00 PM</span></div>
+                            <div class="hour-item"><span>24/7 Access</span><span>Members Only</span></div>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3445.123456789012!2d-97.7430608!3d30.267153!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8644b599a3e5e2b7%3A0x3e5f5c5b5b5b5b5b!2sAustin%2C%20TX!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <h2>Send Us a Message</h2>
+                    <p style="color: #b0b3bc; margin-bottom: 1.5rem;">Fill out the form and we'll respond via WhatsApp within 24 hours</p>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Full Name *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email Address *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" placeholder="WhatsApp / Phone Number *" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="interest" required>
+                                <option value="">I'm interested in... *</option>
+                                <option value="membership">Membership Information</option>
+                                <option value="training">Personal Training</option>
+                                <option value="classes">Group Classes</option>
+                                <option value="tour">Schedule a Tour</option>
+                                <option value="nutrition">Nutrition Consultation</option>
+                                <option value="other">Other Questions</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select id="preferredTime">
+                                <option value="">Preferred Contact Time (Optional)</option>
+                                <option value="morning">Morning (9AM - 12PM)</option>
+                                <option value="afternoon">Afternoon (12PM - 5PM)</option>
+                                <option value="evening">Evening (5PM - 8PM)</option>
+                                <option value="anytime">Anytime</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="Your Message / Questions *" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                        </button>
+                        <p style="margin-top: 1rem; font-size: 0.85rem; color: #aaa; text-align: center;">
+                            <i class="fas fa-lock"></i> Your information will be sent to our WhatsApp. We'll respond within 24 hours.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast">✓ Message sent via WhatsApp!</div>
+
+       <!-- FOOTER -->
+     <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-dumbbell"></i> IRON VALLEY</h4>
+                <p>Premium fitness club since 2018. 2000+ transformed members.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/919027038209" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing-details.html">Pricing</a></li>
+                    <li><a href="trainers.html">Trainers</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="faqs.html">Help Center</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li><a href="trainers.html">Meet Trainers</a></li>
+                    <li><a href="pricing-details.html">Membership Plans</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html" >Terms of Use</a></li>
+                    <li><a href="Cookie-policy.html">Cookie Policy</a></li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="legal-row">
+    <div class="legal-links">
+        <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="terms-of-use.html"><i class="fas fa-file-contract"></i> Terms</a>
+        <a href="cookie-policy.html"><i class="fas fa-cookie"></i> Cookies</a>
+    </div>
+    <div class="cookie-badge">
+        <i class="fas fa-cookie-bite"></i> This site uses essential cookies.
+    </div>
+    <div>© 2025 Iron Valley. All rights reserved.</div>
+</div>
+    </div>
+</footer>
+    <script>
+        // Replace with your actual WhatsApp number (include country code, no plus sign or spaces)
+        // Example: 9027038209 for US number +1 512 555 3674
+        const WHATSAPP_NUMBER = "9027038209"; // Change this to your actual WhatsApp number
+        
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get all form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const interest = document.getElementById('interest').value;
+            const preferredTime = document.getElementById('preferredTime').value;
+            const message = document.getElementById('message').value.trim();
+            
+            // Validation
+            if (!name || !email || !phone || !interest || !message) {
+                alert('Please fill in all required fields (*).');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Phone validation (basic)
+            if (phone.length < 10) {
+                alert('Please enter a valid phone number with country code.');
+                return;
+            }
+            
+            // Get current date and time
+            const now = new Date();
+            const timestamp = now.toLocaleString('en-US', { 
+                dateStyle: 'full', 
+                timeStyle: 'medium' 
+            });
+            
+            // Create formatted message for WhatsApp
+            let whatsappMessage = `🏋️‍♂️ *NEW GYM INQUIRY* 🏋️‍♀️%0A%0A`;
+            whatsappMessage += `*━━━━━━━━━━━━━━━━━━━━*%0A`;
+            whatsappMessage += `*📋 CUSTOMER DETAILS*%0A`;
+            whatsappMessage += `*━━━━━━━━━━━━━━━━━━━━*%0A`;
+            whatsappMessage += `*Name:* ${name}%0A`;
+            whatsappMessage += `*Email:* ${email}%0A`;
+            whatsappMessage += `*Phone:* ${phone}%0A`;
+            whatsappMessage += `*Interest:* ${interest}%0A`;
+            if (preferredTime) {
+                whatsappMessage += `*Preferred Contact:* ${preferredTime}%0A`;
+            }
+            whatsappMessage += `%0A*━━━━━━━━━━━━━━━━━━━━*%0A`;
+            whatsappMessage += `*💬 MESSAGE:*%0A`;
+            whatsappMessage += `${message}%0A`;
+            whatsappMessage += `%0A*━━━━━━━━━━━━━━━━━━━━*%0A`;
+            whatsappMessage += `*📅 Submitted:* ${timestamp}%0A`;
+            whatsappMessage += `*📍 Source:*IRON VALLEY  Gym Website%0A`;
+            whatsappMessage += `%0A_Reply to this customer via WhatsApp or email_`;
+            
+            // Create WhatsApp URL
+            const whatsappUrl = `https://wa.me/${9027038209}?text=${whatsappMessage}`;
+            
+            // Open WhatsApp in new window
+            window.open(whatsappUrl, '_blank');
+            
+            // Show success toast
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            // Reset form after short delay
+            setTimeout(() => {
+                document.getElementById('contactForm').reset();
+            }, 1000);
+            
+            // Remove toast after animation
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+            
+            // Optional: Track form submission (Google Analytics, etc.)
+            console.log('Form submitted via WhatsApp:', {
+                name, email, phone, interest, preferredTime, message, timestamp
+            });
+        });
+        
+        // Optional: Add phone number formatting
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0 && value.length <= 3) {
+                e.target.value = value;
+            } else if (value.length > 3 && value.length <= 6) {
+                e.target.value = `${value.slice(0,3)}-${value.slice(3)}`;
+            } else if (value.length > 6) {
+                e.target.value = `${value.slice(0,3)}-${value.slice(3,6)}-${value.slice(6,10)}`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23e30613'>🏋️</text></svg>">
+    <title>Pricing Plans | Iron Valley Gym</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        body {
+            background: #0b0f17;
+            color: #fff;
+        }
+
+            .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+.main-content {
+    padding: 60px 0 80px;
+}
+
+       /* navigation */
+nav {
+    background: rgba(10, 15, 28, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #e30613;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(145deg, #e30613, #ff5e3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.logo i {
+    background: none;
+    -webkit-text-fill-color: #e30613;
+    margin-right: 8px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 1rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+    color: #e30613;
+    border-bottom-color: #e30613;
+}
+
+.nav-links .wa-nav {
+    background: #25D366;
+    padding: 8px 20px;
+    border-radius: 40px;
+    color: white;
+    border-bottom: none;
+}
+
+.nav-links .wa-nav:hover {
+    background: #128C7E;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Pricing link now matches other nav links - no red background */
+.nav-links .pricing-nav {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 1rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+}
+
+.nav-links .pricing-nav:hover {
+    color: #e30613;
+    border-bottom-color: #e30613;
+    background: transparent;
+    transform: none;
+} 
+        
+      
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 60px;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .pricing-card {
+            background: #171d2b;
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid #2b3243;
+            transition: 0.3s;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: #e30613;
+        }
+        .pricing-card.popular {
+            border: 2px solid #e30613;
+            position: relative;
+        }
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e30613;
+            padding: 5px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .price {
+            font-size: 48px;
+            font-weight: 800;
+            color: #e30613;
+            margin: 20px 0;
+        }
+        .price span {
+            font-size: 16px;
+            color: #aaa;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin: 30px 0;
+        }
+        .pricing-card ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #252c3b;
+        }
+        .pricing-card ul li i {
+            color: #e30613;
+            margin-right: 10px;
+        }
+        .btn-join {
+            display: inline-block;
+            background: #e30613;
+            color: white;
+            padding: 14px 40px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        .btn-join:hover {
+            background: #b00410;
+            transform: scale(1.02);
+        }
+        .btn-wa {
+            background: #25D366;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        .btn-wa:hover {
+            background: #128C7E;
+        }
+        .feature-list {
+            margin-top: 60px;
+            background: #171d2b;
+            padding: 40px;
+            border-radius: 30px;
+        }
+        .feature-list h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #e30613;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-item i {
+            font-size: 2rem;
+            color: #e30613;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* footer */
+        footer {
+            background: #070b14;
+            padding: 70px 0 20px;
+            border-top: 1px solid #202636;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #e30613;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #a0a8b9;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: #e30613;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #a0a8b9;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #e30613;
+        }
+
+        .legal-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0 15px;
+            border-top: 1px solid #202636;
+            margin-top: 20px;
+            color: #80889e;
+            font-size: 0.9rem;
+        }
+
+        .legal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .legal-links a {
+            color: #a0a8b9;
+            text-decoration: none;
+        }
+
+        .legal-links a:hover {
+            color: #e30613;
+        }
+
+        .cookie-badge {
+            background: #1e2537;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        
+        /* whatsapp float */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            z-index: 99;
+            transition: 0.3s;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+
+   <nav>
+        <div class="container nav-wrapper">
+            <div class="logo"><i class="fas fa-dumbbell"></i> IRON VALLEY</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="pricing-details.html">Pricing</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="index.html#schedule">Schedule</a>
+                <a href="faqs.html" class="active">FAQs</a>
+               <a href="contact.html">Contact</a>
+                <a href="https://wa.me/919027038209?text=Hi%20Iron%20Valley%2C%20I%20have%20a%20question" class="wa-nav" target="_blank"><i class="fab fa-whatsapp"></i> DM on WhatsApp</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+    
+        <h1>Membership Plans</h1>
+        <p class="subtitle">Choose the plan that fits your fitness journey</p>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>ESSENTIAL</h3>
+                <div class="price">₹2,499<span>/month</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Gym access 6am-10pm</li>
+                    <li><i class="fas fa-check"></i> Locker + changing rooms</li>
+                    <li><i class="fas fa-check"></i> 1 free personal training session</li>
+                    <li><i class="fas fa-times"></i> Group classes</li>
+                    <li><i class="fas fa-times"></i> Recovery zone access</li>
+                </ul>
+                <a href="index.html#contact" class="btn-join">Get Started</a>
+            </div>
+            
+            <div class="pricing-card popular">
+                <div class="popular-badge">🔥 MOST POPULAR</div>
+                <h3>PRO</h3>
+                <div class="price">₹4,999<span>/month</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> 24/7 gym access</li>
+                    <li><i class="fas fa-check"></i> All group classes unlimited</li>
+                    <li><i class="fas fa-check"></i> 4 PT sessions per month</li>
+                    <li><i class="fas fa-check"></i> Diet starter plan</li>
+                    <li><i class="fas fa-check"></i> Recovery zone (sauna)</li>
+                </ul>
+                <a href="index.html#contact" class="btn-join">Join Pro</a>
+                <a href="https://wa.me/919027038209?text=Hi%2C%20I'm%20interested%20in%20the%20PRO%20membership%20plan" class="btn-join btn-wa" target="_blank" style="margin-top: 10px;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>ELITE</h3>
+                <div class="price">₹7,999<span>/month</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Unlimited PT sessions</li>
+                    <li><i class="fas fa-check"></i> Full recovery zone access</li>
+                    <li><i class="fas fa-check"></i> Nutrition tracking + meal plans</li>
+                    <li><i class="fas fa-check"></i> 2 guest passes per month</li>
+                    <li><i class="fas fa-check"></i> Priority class booking</li>
+                </ul>
+                <a href="index.html#contact" class="btn-join">Go Elite</a>
+            </div>
+        </div>
+        
+        <div class="feature-list">
+            <h2>All Plans Include</h2>
+            <div class="feature-grid">
+                <div class="feature-item"><i class="fas fa-wifi"></i><p>Free Wi-Fi</p></div>
+                <div class="feature-item"><i class="fas fa-tint"></i><p>Filtered Water</p></div>
+                <div class="feature-item"><i class="fas fa-shower"></i><p>Premium Showers</p></div>
+                <div class="feature-item"><i class="fas fa-parking"></i><p>Free Parking</p></div>
+                <div class="feature-item"><i class="fas fa-apple-alt"></i><p>Protein Bar</p></div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <p style="color: #aaa;">Need help choosing? <a href="https://wa.me/919027038209?text=Hi%2C%20I%20need%20help%20choosing%20a%20membership%20plan" target="_blank" style="color: #e30613;">Chat with our team →</a></p>
+        </div>
+    </div>
+
+   <!-- FOOTER -->
+     <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-dumbbell"></i> IRON VALLEY</h4>
+                <p>Premium fitness club since 2018. 2000+ transformed members.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/919027038209" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing-details.html">Pricing</a></li>
+                    <li><a href="trainers.html">Trainers</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="faqs.html">Help Center</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li><a href="trainers.html">Meet Trainers</a></li>
+                    <li><a href="pricing-details.html">Membership Plans</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html" >Terms of Use</a></li>
+                    <li><a href="Cookie-policy.html">Cookie Policy</a></li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="legal-row">
+    <div class="legal-links">
+        <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="terms-of-use.html"><i class="fas fa-file-contract"></i> Terms</a>
+        <a href="cookie-policy.html"><i class="fas fa-cookie"></i> Cookies</a>
+    </div>
+    <div class="cookie-badge">
+        <i class="fas fa-cookie-bite"></i> This site uses essential cookies.
+    </div>
+    <div>© 2025 Iron Valley. All rights reserved.</div>
+</div>
+    </div>
+</footer>
+
+
+  <!-- WhatsApp float button -->
+    <a href="https://wa.me/919027038209?text=Hi%2C%20I'm%20on%20Iron%20Valley%20website%20and%20have%20a%20question" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+</body>
+</html>
